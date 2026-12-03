@@ -37,4 +37,3 @@ The homepage service cards and portfolio gallery/menu follow this order.
 The five service-card images are now selected from the locally supplied portfolio photos.
 No Google Photos embed or Google-hosted gallery is used. The Google search button was removed.
 The header has been compacted and the Instagram icon reduced and aligned.
-Put Gallery photos into our services respective folder and remove gallery.
