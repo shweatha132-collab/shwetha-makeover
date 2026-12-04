@@ -205,34 +205,55 @@
 </script>
 </body>
 </html> 
-<!-- 1. STYLING (Place inside <head> or your CSS file) -->
+<section id="client-reviews" style="max-width: 600px; margin: 40px auto; font-family: sans-serif;">
+  <h2>Client Reviews & Ratings</h2>
+  <p>Had a makeover session? Share your experience below!</p>
+
+  <!-- Review Submission Form -->
+  <!-- Replace the action URL with your Formspree or Web3Forms endpoint to receive emails -->
+  <form id="reviewForm" action="https://formspree.io" method="POST" style="display: flex; flex-direction: column; gap: 15px; background: #fdf8f8; padding: 20px; border-radius: 10px; border: 1px solid #f0e1e1;">
+    
+    <!-- 5-Star Rating Selector -->
+    <div class="star-rating">
+      <input type="radio" id="star5" name="rating" value="5" required /><label for="star5" title="5 stars">★</label>
+      <input type="radio" id="star4" name="rating" value="4" /><label for="star4" title="4 stars">★</label>
+      <input type="radio" id="star3" name="rating" value="3" /><label for="star3" title="3 stars">★</label>
+      <input type="radio" id="star2" name="rating" value="2" /><label for="star2" title="2 stars">★</label>
+      <input type="radio" id="star1" name="rating" value="1" /><label for="star1" title="1 star">★</label>
+    </div>
+
+    <input type="text" id="clientName" name="name" placeholder="Your Name (e.g., Priya S.)" required style="padding: 10px; border: 1px solid #ccc; border-radius: 5px;" />
+    
+    <input type="text" id="serviceType" name="service" placeholder="Service (e.g., Bridal Makeover, Party Glam)" style="padding: 10px; border: 1px solid #ccc; border-radius: 5px;" />
+
+    <textarea id="reviewText" name="review" rows="4" placeholder="Write your review here..." required style="padding: 10px; border: 1px solid #ccc; border-radius: 5px;"></textarea>
+
+    <button type="submit" style="padding: 12px; background-color: #d6687e; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer;">Submit Review</button>
+  </form>
+
+  <!-- Live Display of Submitted Reviews -->
+  <div id="reviewsList" style="margin-top: 30px; display: flex; flex-direction: column; gap: 15px;">
+    <!-- Sample static review -->
+    <div style="padding: 15px; border: 1px solid #eee; border-radius: 8px;">
+      <div style="color: #f5b301; font-size: 18px;">★★★★★</div>
+      <strong>Ananya R.</strong> <span style="color: #777; font-size: 13px;">• Bridal Makeup</span>
+      <p style="margin: 8px 0 0;">Absolutely loved my bridal look! The makeup stayed flawless all night.</p>
+    </div>
+  </div>
+</section>
+
 <style>
-  .review-container {
-    max-width: 600px;
-    margin: 40px auto;
-    padding: 25px;
-    font-family: 'Segoe UI', sans-serif;
-    background: #fff9fa;
-    border: 1px solid #f3dce2;
-    border-radius: 12px;
-  }
-  .review-container h2 {
-    margin-top: 0;
-    color: #333;
-    text-align: center;
-  }
   .star-rating {
     display: flex;
     flex-direction: row-reverse;
-    justify-content: center;
-    gap: 8px;
-    margin: 15px 0;
+    justify-content: flex-end;
+    gap: 5px;
   }
   .star-rating input {
     display: none;
   }
   .star-rating label {
-    font-size: 36px;
+    font-size: 32px;
     color: #ccc;
     cursor: pointer;
     transition: color 0.2s;
@@ -242,184 +263,30 @@
   .star-rating label:hover ~ label {
     color: #f5b301;
   }
-  .review-form input,
-  .review-form select,
-  .review-form textarea {
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 12px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    box-sizing: border-box;
-    font-size: 14px;
-  }
-  .review-form button {
-    width: 100%;
-    padding: 12px;
-    background-color: #c25975;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-  }
-  .review-form button:hover {
-    background-color: #a84660;
-  }
-  .reviews-list {
-    margin-top: 30px;
-    border-top: 1px solid #eee;
-    padding-top: 20px;
-  }
-  .review-card {
-    background: #fff;
-    padding: 15px;
-    border-radius: 8px;
-    margin-bottom: 12px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-  }
-  .review-header {
-    display: flex;
-    justify-content: space-between;
-    font-weight: bold;
-    margin-bottom: 5px;
-  }
-  .review-stars {
-    color: #f5b301;
-  }
-  .review-service {
-    font-size: 12px;
-    color: #888;
-    margin-bottom: 8px;
-  }
 </style>
 
-<!-- 2. HTML SECTION (Place where you want reviews on your page) -->
-<div class="review-container">
-  <h2>Share Your Makeover Experience</h2>
+<script>
+  document.getElementById('reviewForm').addEventListener('submit', function(e) {
+    // Remove e.preventDefault() once you add your real Formspree/Web3Forms URL
+    e.preventDefault(); 
 
-  <form id="review-form" class="review-form">
-    <!-- Interactive 5-Star Selector -->
-    <div class="star-rating">
-      <input type="radio" id="star5" name="rating" value="5" required /><label for="star5" title="5 stars">★</label>
-      <input type="radio" id="star4" name="rating" value="4" /><label for="star4" title="4 stars">★</label>
-      <input type="radio" id="star3" name="rating" value="3" /><label for="star3" title="3 stars">★</label>
-      <input type="radio" id="star2" name="rating" value="2" /><label for="star2" title="2 stars">★</label>
-      <input type="radio" id="star1" name="rating" value="1" /><label for="star1" title="1 star">★</label>
-    </div>
+    const name = document.getElementById('clientName').value;
+    const service = document.getElementById('serviceType').value || 'Makeover Client';
+    const text = document.getElementById('reviewText').value;
+    const rating = document.querySelector('input[name="rating"]:checked').value;
+    const stars = '★'.repeat(rating) + '☆'.repeat(5 - rating);
 
-    <input type="text" id="client-name" placeholder="Your Name" required />
-    
-    <select id="service-type">
-      <option value="Bridal Makeover">Bridal Makeover</option>
-      <option value="Party / Engagement Makeup">Party / Engagement Makeup</option>
-      <option value="Hairstyling & Draping">Hairstyling & Draping</option>
-      <option value="Other Makeover Service">Other Makeover Service</option>
-    </select>
+    const reviewCard = document.createElement('div');
+    reviewCard.style.cssText = 'padding: 15px; border: 1px solid #eee; border-radius: 8px; background: #fff;';
+    reviewCard.innerHTML = `
+      <div style="color: #f5b301; font-size: 18px;">${stars}</div>
+      <strong>${name}</strong> <span style="color: #777; font-size: 13px;">• ${service}</span>
+      <p style="margin: 8px 0 0;">${text}</p>
+    `;
 
-    <textarea id="review-comment" rows="4" placeholder="Tell others about your look and experience..." required></textarea>
-
-    <button type="submit" id="submit-btn">Submit Review</button>
-  </form>
-
-  <!-- Live Client Reviews Display -->
-  <div class="reviews-list" id="reviews-list">
-    <h3>Client Love</h3>
-    <div id="reviews-container">Loading reviews...</div>
-  </div>
-</div>
-
-<!-- 3. FIREBASE SCRIPT (Place before closing </body> tag) -->
-<script type="module">
-  import { initializeApp } from "https://gstatic.com";
-  import { 
-    getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp 
-  } from "https://gstatic.com";
-
-  // REPLACE WITH YOUR FIREBASE PROJECT CONFIG
-  const firebaseConfig = {
-    apiKey: "YOUR_API_KEY",
-    authDomain: "YOUR_PROJECT.firebaseapp.com",
-    projectId: "YOUR_PROJECT_ID",
-    storageBucket: "YOUR_PROJECT.appspot.com",
-    messagingSenderId: "YOUR_SENDER_ID",
-    appId: "YOUR_APP_ID"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-  const reviewsRef = collection(db, "reviews");
-
-  // Handle Form Submission
-  const form = document.getElementById("review-form");
-  const submitBtn = document.getElementById("submit-btn");
-
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-
-    const selectedStar = document.querySelector('input[name="rating"]:checked');
-    if (!selectedStar) {
-      alert("Please tap a star rating before submitting.");
-      return;
-    }
-
-    submitBtn.disabled = true;
-    submitBtn.textContent = "Submitting...";
-
-    try {
-      await addDoc(reviewsRef, {
-        name: document.getElementById("client-name").value.trim(),
-        service: document.getElementById("service-type").value,
-        rating: Number(selectedStar.value),
-        comment: document.getElementById("review-comment").value.trim(),
-        createdAt: serverTimestamp()
-      });
-
-      form.reset();
-      alert("Thank you! Your review has been posted.");
-    } catch (error) {
-      console.error("Error saving review:", error);
-      alert("Something went wrong. Please check your Firebase config.");
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Submit Review";
-    }
+    document.getElementById('reviewsList').prepend(reviewCard);
+    this.reset();
+    alert('Thank you for your review!');
   });
-
-  // Load and Display Reviews in Real Time
-  const reviewsContainer = document.getElementById("reviews-container");
-  const q = query(reviewsRef, orderBy("createdAt", "desc"));
-
-  onSnapshot(q, (snapshot) => {
-    reviewsContainer.innerHTML = "";
-    if (snapshot.empty) {
-      reviewsContainer.innerHTML = "<p>No reviews yet. Be the first to share your experience!</p>";
-      return;
-    }
-
-    snapshot.forEach((doc) => {
-      const data = doc.data();
-      const stars = "★".repeat(data.rating) + "☆".repeat(5 - data.rating);
-
-      const card = document.createElement("div");
-      card.className = "review-card";
-      card.innerHTML = `
-        <div class="review-header">
-          <span>${escapeHTML(data.name)}</span>
-          <span class="review-stars">${stars}</span>
-        </div>
-        <div class="review-service">${escapeHTML(data.service)}</div>
-        <p style="margin:0; color:#444;">${escapeHTML(data.comment)}</p>
-      `;
-      reviewsContainer.appendChild(card);
-    });
-  });
-
-  // Prevent HTML injection from user input
-  function escapeHTML(str) {
-    return str.replace(/[&<>'"]/g, tag => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
-    }[tag]));
-  }
 </script>
+
